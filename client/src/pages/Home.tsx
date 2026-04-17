@@ -39,7 +39,7 @@ function PlanModal() {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <div className="sticky top-0 bg-white border-b border-gray-200 flex items-center justify-between p-6">
-              <h3 className="text-2xl font-bold text-gray-900">Plano Autoridade 360°</h3>
+              <h3 className="text-2xl font-bold text-gray-900">Plano Autoridade</h3>
               <button
                 onClick={() => setIsOpen(false)}
                 className="text-gray-500 hover:text-gray-700"
@@ -154,15 +154,15 @@ export default function Home() {
             <p className="text-lg text-gray-600">Metodologia comprovada para crescimento de autoridade</p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-8">
             {/* Card 1 */}
             <div className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow duration-300 border border-gray-100">
               <div className="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
                 <Zap className="w-7 h-7 text-purple-600" />
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">Gravações Otimizadas</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Estratégia Personalizada</h3>
               <p className="text-gray-600 leading-relaxed">
-                Gravações práticas com otimização de tempo, graças à experiência de nossas responsáveis pelas captações. Qualidade e eficiência garantidas.
+                Desenvolvemos uma estratégia única baseada no seu perfil, especialidade e objetivos. Não usamos templates genéricos.
               </p>
             </div>
 
@@ -171,9 +171,9 @@ export default function Home() {
               <div className="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
                 <BarChart3 className="w-7 h-7 text-purple-600" />
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">Aprovação via Trello</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Conteúdo Estratégico</h3>
               <p className="text-gray-600 leading-relaxed">
-                Todo conteúdo será aprovado por você através do Trello. Você tem controle total sobre o que é publicado em seu perfil.
+                Criamos conteúdo que educa, inspira e posiciona você como autoridade. Cada post tem objetivo e propósito.
               </p>
             </div>
 
@@ -184,7 +184,29 @@ export default function Home() {
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Crescimento Mensurável</h3>
               <p className="text-gray-600 leading-relaxed">
-                Acompanhamos métricas reais com transparência total através de um site moderno que será mostrado nas reuniões. Você vê tudo em tempo real.
+                Acompanhamos métricas reais com transparência total através de um site moderno que será mostrado nas reuniões mensais.
+              </p>
+            </div>
+
+            {/* Card 4 */}
+            <div className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow duration-300 border border-gray-100">
+              <div className="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
+                <Zap className="w-7 h-7 text-purple-600" />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Gravações Otimizadas</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Gravações práticas com otimização de tempo, graças à experiência de nossas responsáveis pelas captações. Qualidade e eficiência garantidas.
+              </p>
+            </div>
+
+            {/* Card 5 */}
+            <div className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow duration-300 border border-gray-100">
+              <div className="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
+                <BarChart3 className="w-7 h-7 text-purple-600" />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Aprovação via Trello</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Todo conteúdo será aprovado por você através do Trello. Você tem controle total sobre o que é publicado em seu perfil.
               </p>
             </div>
           </div>
