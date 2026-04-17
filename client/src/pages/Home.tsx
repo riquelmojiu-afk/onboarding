@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Zap, TrendingUp, BarChart3, Users } from "lucide-react";
+import { CheckCircle2, Zap, TrendingUp, BarChart3, Users, X } from "lucide-react";
 import { useState, useEffect } from "react";
 
 /**
@@ -10,6 +10,91 @@ import { useState, useEffect } from "react";
  * - Purple (#7c3aed) primary with strategic accents
  * - Smooth animations on scroll
  */
+
+// Modal Component for Plan
+function PlanModal() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <section className="py-24 bg-white">
+        <div className="container text-center">
+          <h2 className="text-4xl font-bold text-gray-900 mb-6">Plano Ideal para Você</h2>
+          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+            Conheça nosso plano mais recomendado para profissionais que querem crescer com autoridade no Instagram.
+          </p>
+
+          <Button
+            onClick={() => setIsOpen(true)}
+            className="bg-purple-600 hover:bg-purple-700 text-white"
+            size="lg"
+          >
+            Ver Plano Ideal
+          </Button>
+        </div>
+      </section>
+
+      {/* Modal */}
+      {isOpen && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="sticky top-0 bg-white border-b border-gray-200 flex items-center justify-between p-6">
+              <h3 className="text-2xl font-bold text-gray-900">Plano Autoridade 360°</h3>
+              <button
+                onClick={() => setIsOpen(false)}
+                className="text-gray-500 hover:text-gray-700"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            <div className="p-8">
+              <div className="mb-8">
+                <h4 className="text-lg font-bold text-gray-900 mb-4">Inclui:</h4>
+                <ul className="space-y-3">
+                  <li className="flex gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Estratégia de Conteúdo e Estruturação no Trello</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">08 Vídeos Reels (Edição Dinâmica e Ganchos de Conversão)</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">04 Posts Estáticos (Design Premium)</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Gestão Completa do Instagram (Postagens e Legendas)</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Gestão de Tráfego Pago (Anúncios para atrair pacientes)</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">1 Call Mensal de Alinhamento Estratégico</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-purple-50 rounded-xl p-6 mb-6">
+                <h4 className="font-bold text-gray-900 mb-3">Bônus:</h4>
+                <p className="text-gray-700">Configuração de Automação de Boas-vindas no Direct</p>
+              </div>
+
+              <div className="border-t border-gray-200 pt-6">
+                <p className="text-gray-600 mb-2">Investimento:</p>
+                <p className="text-3xl font-bold text-purple-600">R$ 2.300,00 /mês</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
 
 export default function Home() {
   const [isVisible, setIsVisible] = useState(false);
@@ -29,9 +114,6 @@ export default function Home() {
             </div>
             <span className="font-bold text-lg text-gray-900">SIMPLE</span>
           </div>
-          <Button className="bg-purple-600 hover:bg-purple-700 text-white">
-            Agendar Reunião
-          </Button>
         </div>
       </nav>
 
@@ -58,17 +140,8 @@ export default function Home() {
             </h1>
 
             <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-              A SIMPLE é uma agência de marketing especializada em transformar profissionais de saúde em autoridades digitais. Vamos ajudá-la a construir presença, credibilidade e conexão com seu público.
+              A SIMPLE é uma agência de marketing especializada em transformar profissionais em autoridades digitais. Vamos ajudá-la a construir presença, credibilidade e conexão com seu público.
             </p>
-
-            <div className="flex gap-4">
-              <Button size="lg" className="bg-purple-600 hover:bg-purple-700 text-white gap-2">
-                Começar Agora <ArrowRight className="w-4 h-4" />
-              </Button>
-              <Button size="lg" variant="outline" className="border-gray-300">
-                Saiba Mais
-              </Button>
-            </div>
           </div>
         </div>
       </section>
@@ -87,9 +160,9 @@ export default function Home() {
               <div className="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
                 <Zap className="w-7 h-7 text-purple-600" />
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">Estratégia Personalizada</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Gravações Otimizadas</h3>
               <p className="text-gray-600 leading-relaxed">
-                Desenvolvemos uma estratégia única baseada no seu perfil, especialidade e objetivos. Não usamos templates genéricos.
+                Gravações práticas com otimização de tempo, graças à experiência de nossas responsáveis pelas captações. Qualidade e eficiência garantidas.
               </p>
             </div>
 
@@ -98,9 +171,9 @@ export default function Home() {
               <div className="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
                 <BarChart3 className="w-7 h-7 text-purple-600" />
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">Conteúdo Estratégico</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Aprovação via Trello</h3>
               <p className="text-gray-600 leading-relaxed">
-                Criamos conteúdo que educa, inspira e posiciona você como autoridade. Cada post tem objetivo e propósito.
+                Todo conteúdo será aprovado por você através do Trello. Você tem controle total sobre o que é publicado em seu perfil.
               </p>
             </div>
 
@@ -111,7 +184,7 @@ export default function Home() {
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Crescimento Mensurável</h3>
               <p className="text-gray-600 leading-relaxed">
-                Acompanhamos métricas reais: crescimento de seguidores, engajamento, alcance e conversão. Transparência total.
+                Acompanhamos métricas reais com transparência total através de um site moderno que será mostrado nas reuniões. Você vê tudo em tempo real.
               </p>
             </div>
           </div>
@@ -179,7 +252,7 @@ export default function Home() {
               <div className="flex-grow">
                 <h3 className="text-2xl font-bold text-gray-900 mb-2">Análise e Otimização</h3>
                 <p className="text-gray-600 leading-relaxed">
-                  Monitoramos resultados, analisamos dados e otimizamos continuamente a estratégia para máximo impacto e ROI.
+                  Monitoramos resultados, analisamos dados e otimizamos continuamente a estratégia para máximo impacto.
                 </p>
               </div>
             </div>
@@ -212,7 +285,7 @@ export default function Home() {
               <div className="flex items-start gap-4 mb-6">
                 <CheckCircle2 className="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">+300% Engajamento</h3>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">+100% Engajamento</h3>
                   <p className="text-gray-600">Aumento em curtidas, comentários e compartilhamentos</p>
                 </div>
               </div>
@@ -223,8 +296,8 @@ export default function Home() {
               <div className="flex items-start gap-4 mb-6">
                 <CheckCircle2 className="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">+500% Alcance</h3>
-                  <p className="text-gray-600">Maior visibilidade e descoberta de novos públicos</p>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">+150% Alcance</h3>
+                  <p className="text-gray-600">Maior visibilidade com eficiência de tráfego pago estratégico</p>
                 </div>
               </div>
             </div>
@@ -235,7 +308,7 @@ export default function Home() {
                 <CheckCircle2 className="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" />
                 <div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-2">Posicionamento</h3>
-                  <p className="text-gray-600">Estabelecimento como autoridade na especialidade</p>
+                  <p className="text-gray-600">Estabelecimento como autoridade na sua área</p>
                 </div>
               </div>
             </div>
@@ -254,8 +327,8 @@ export default function Home() {
                 <div className="flex gap-4">
                   <Users className="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-bold text-gray-900 mb-1">Especialistas em Saúde</h3>
-                    <p className="text-gray-600">Entendemos os desafios únicos de profissionais de saúde</p>
+                    <h3 className="font-bold text-gray-900 mb-1">Equipe Dedicada</h3>
+                    <p className="text-gray-600">Você não terá uma pessoa pensando sobre seu marketing. Você terá uma equipe inteira para que cada coisa funcione da forma planejada e maximizada</p>
                   </div>
                 </div>
 
@@ -288,72 +361,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-r from-purple-600 to-purple-700">
-        <div className="container text-center">
-          <h2 className="text-4xl font-bold text-white mb-6">Pronta para Crescer?</h2>
-          <p className="text-xl text-purple-100 mb-8 max-w-2xl mx-auto">
-            Vamos transformar sua presença no Instagram em uma ferramenta poderosa de autoridade e conexão com seu público.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-purple-600 hover:bg-gray-100 gap-2">
-              Agendar Reunião <ArrowRight className="w-4 h-4" />
-            </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
-              Falar com Especialista
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-gray-900 text-gray-400 py-12">
-        <div className="container">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">S</span>
-                </div>
-                <span className="font-bold text-white">SIMPLE</span>
-              </div>
-              <p className="text-sm">Agência de marketing especializada em autoridade digital para profissionais de saúde.</p>
-            </div>
-
-            <div>
-              <h4 className="font-bold text-white mb-4">Serviços</h4>
-              <ul className="space-y-2 text-sm">
-                <li><a href="#" className="hover:text-white transition">Gestão de Instagram</a></li>
-                <li><a href="#" className="hover:text-white transition">Conteúdo Estratégico</a></li>
-                <li><a href="#" className="hover:text-white transition">Consultoria Digital</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-bold text-white mb-4">Empresa</h4>
-              <ul className="space-y-2 text-sm">
-                <li><a href="#" className="hover:text-white transition">Sobre</a></li>
-                <li><a href="#" className="hover:text-white transition">Contato</a></li>
-                <li><a href="#" className="hover:text-white transition">Blog</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-bold text-white mb-4">Contato</h4>
-              <ul className="space-y-2 text-sm">
-                <li>📧 contato@simple.com.br</li>
-                <li>📱 (11) 9999-9999</li>
-                <li>📍 São Paulo, SP</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="border-t border-gray-800 pt-8 text-center text-sm">
-            <p>&copy; 2026 SIMPLE Agência de Marketing. Todos os direitos reservados.</p>
-          </div>
-        </div>
-      </footer>
+      {/* Plan Section */}
+      <PlanModal />
     </div>
   );
 }
